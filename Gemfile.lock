@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    hipcall (3.0.0)
+    hipcall (3.1.0)
       faraday (~> 1.10)
       faraday_middleware (~> 1.2)
 

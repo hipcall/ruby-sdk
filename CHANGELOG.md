@@ -1,5 +1,11 @@
 # Changelog
 
+## v3.1.0
+
+- Add full Hipcall OpenAPI v3 endpoint coverage (215 endpoints across all resources).
+- Add Minitest suite covering all newly added endpoints.
+- Update README with Documentation & MCP links and standardized All Hipcall Libraries.
+
 ## v3.0.0
 
 - Start support new Hipcall API.
