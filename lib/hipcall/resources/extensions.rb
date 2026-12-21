@@ -8,5 +8,10 @@ module HipcallSdk
 		def retrieve(extension_id:)
 			Extension.new get_request("extensions/#{extension_id}").body.dig("data")
 		end
-	end
+	
+    def call(extension_id:, **attributes)
+      response = post_request("extensions/#{encode_segment(extension_id)}/call", body: attributes)
+      build_object(response, Object)
+    end
+end
 end

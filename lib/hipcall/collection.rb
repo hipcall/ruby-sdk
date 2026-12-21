@@ -3,9 +3,11 @@ module HipcallSdk
 		attr_reader :data, :meta
 
 		def self.from_response(response, key:, type:)
-			body = response.body
+			body = response.body.is_a?(Hash) ? response.body : {}
+			items = body[key]
+			items = [] unless items.is_a?(Array)
 			new(
-				data: body[key].map { |attrs| type.new(attrs) },
+				data: items.map { |attrs| type.new(attrs) },
 				meta: body["meta"],
 			)
 		end

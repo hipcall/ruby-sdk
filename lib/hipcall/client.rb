@@ -57,5 +57,97 @@ module HipcallSdk
 		def users
 			UserResource.new(self)
 		end
-	end
+	
+		def brands
+			BrandResource.new(self)
+		end
+
+		def profile
+			ProfileResource.new(self)
+		end
+
+		def sip_tokens
+			SipTokenResource.new(self)
+		end
+
+		def push_tokens
+			PushTokenResource.new(self)
+		end
+
+		def mobile_devices
+			MobileDeviceResource.new(self)
+		end
+
+		def app_installations
+			AppInstallationResource.new(self)
+		end
+
+		def activities
+			ActivityResource.new(self)
+		end
+
+		def attribution
+			AttributionResource.new(self)
+		end
+
+		def contact_center
+			ContactCenterResource.new(self)
+		end
+
+		def ideas
+			IdeaResource.new(self)
+		end
+
+		def inboxes
+			InboxResource.new(self)
+		end
+
+		def conversations
+			ConversationResource.new(self)
+		end
+
+		def knowledge_base
+			KnowledgeBaseResource.new(self)
+		end
+
+		def media
+			MediaResource.new(self)
+		end
+
+		def procedures
+			ProcedureResource.new(self)
+		end
+
+		def voicemails
+			VoicemailResource.new(self)
+		end
+
+		def sip_connections
+			SipConnectionResource.new(self)
+		end
+
+		def speed_dials
+			SpeedDialResource.new(self)
+		end
+
+		def dispositions
+			DispositionResource.new(self)
+		end
+
+		def tags
+			TagResource.new(self)
+		end
+
+		def deals
+			DealResource.new(self)
+		end
+
+		def sales
+			SalesResource.new(self)
+		end
+
+		def webhooks
+			WebhookResource.new(self)
+		end
+end
 end
