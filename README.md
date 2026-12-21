@@ -154,7 +154,54 @@ users = hipcall.users.list(limit: 10, offset: 0, sort: "id.asc")
 
 # Retrieve
 user = hipcall.users.retrieve(user_id: 1)
+
+# Update & Today Stats
+hipcall.users.update(id: 1, name: "Jane Doe")
+stats = hipcall.users.today_stats(user_id: 1)
 ```
+
+### Supported OpenAPI v3 Resources (215 Endpoints)
+
+In addition to the resources above, the client provides full OpenAPI v3 coverage across:
+
+- **Account & Profile:** `hipcall.profile`, `hipcall.brands`, `hipcall.sip_tokens`, `hipcall.push_tokens`, `hipcall.mobile_devices`, `hipcall.app_installations`
+- **Phone System:** `hipcall.calls` (cards, comments, tags, disposition, deal, announcement), `hipcall.extensions` (`call`), `hipcall.sip_connections`, `hipcall.speed_dials`, `hipcall.voicemails`, `hipcall.dispositions`, `hipcall.tags`, `hipcall.numbers` (`offerings`)
+- **Contact Centre:** `hipcall.contacts` & `hipcall.companies` (CRUD, assign, external ID lookup, phones, emails, consents, custom fields, tags, comments, activities), `hipcall.contact_center` (lookups by phone/email/LinkedIn/website, sources, sectors, life cycles, employee sizes, attributes)
+- **Sales:** `hipcall.deals` (CRUD, stage, won/lost/reopen, line items, end early, end deal, payment terms, automatic actions, payments, refunds, void, payment schedule, fulfillments, comments, activities), `hipcall.sales` (pipelines, products, product categories, payments, customer portal sessions)
+- **Feedback:** `hipcall.ideas` (ideas CRUD, votes, comments, status, merge, ticket links, announcements & publish)
+- **Inbox:** `hipcall.inboxes` (CRUD, template messages), `hipcall.conversations` (CRUD, messages, text messages)
+- **Activities & Attribution:** `hipcall.activities` (create, activity types, my activities, last seen), `hipcall.attribution`
+- **Knowledge Base, Media & Procedures:** `hipcall.knowledge_base` (contents, categories, articles, working copies, submissions, publish), `hipcall.media`, `hipcall.procedures`
+- **Webhooks:** `hipcall.webhooks` (CRUD, rotate secret, test, deliveries, resend, resend failed, event types)
+- **Tasks:** `hipcall.tasks` (CRUD, update, replace, tags, comments)
+
+```ruby
+# Examples with newly added resources
+deals = hipcall.deals.list(limit: 10)
+hipcall.deals.mark_won(id: 42)
+ideas = hipcall.ideas.list(limit: 10)
+hipcall.ideas.vote(id: 15)
+webhooks = hipcall.webhooks.list
+contents = hipcall.knowledge_base.list_contents
+```
+
+## Documentation & MCP
+
+- **Hipcall Developers Knowledgebase (EN):** [https://developers.hipcall.com](https://developers.hipcall.com)
+- **Hipcall Developers Knowledgebase (TR):** [https://developers.hipcall.com.tr](https://developers.hipcall.com.tr)
+- **Connect Knowledgebase to AI via MCP (Claude, ChatGPT, Cursor, VS Code, etc.):**
+  - **EN Guide:** [https://developers.hipcall.com/kb-mcp](https://developers.hipcall.com/kb-mcp) (MCP URL: `https://developers.hipcall.com/mcp`)
+  - **TR Guide:** [https://developers.hipcall.com.tr/kb-mcp](https://developers.hipcall.com.tr/kb-mcp) (MCP URL: `https://developers.hipcall.com.tr/mcp`)
+
+## All Hipcall Libraries
+
+- [HipcallNodeSdk](https://github.com/hipcall/node_sdk) - Official Hipcall API Wrapper written in TypeScript/Node.js.
+- [HipcallNodeWebrtcSdk](https://github.com/hipcall/node_webrtc_sdk) - Official Hipcall WebRTC & SIP JavaScript/TypeScript SDK.
+- [HipcallPythonSdk](https://github.com/hipcall/python_sdk) - Official Hipcall API Wrapper written in Python.
+- [HipcallDotnetSdk](https://github.com/Fabsava/hipcall-sdk-dotnet) - Hipcall API v3 SDK written in C# / .NET.
+- [HipcallSdk](https://github.com/hipcall/elixir_sdk) - Official Hipcall API Wrapper written in Elixir.
+- [HipcallRubySdk](https://github.com/hipcall/ruby-sdk) - Official Hipcall API Wrapper written in Ruby.
+- [HipcallPhpSdk](https://github.com/hipcall/php_sdk) - Official Hipcall API Wrapper written in PHP.
 
 ## Contributing
 
