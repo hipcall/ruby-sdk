@@ -1,5 +1,14 @@
 # Changelog
 
+## v3.1.2
+
+- Publish the gem to RubyGems automatically when a version tag is pushed (Trusted Publishing).
+- Fix `changelog_uri` in the gemspec (`master` → `main`).
+- Add tests for the remaining endpoints and for API error handling; measure coverage with SimpleCov.
+- Update the .NET SDK link in the README.
+
+> v3.1.0 was tagged on GitHub but never published to RubyGems, and v3.1.1 was skipped. This release is the first on RubyGems since v3.0.0 and includes all v3.1.0 changes below.
+
 ## v3.1.0
 
 - Add full Hipcall OpenAPI v3 endpoint coverage (215 endpoints across all resources).
