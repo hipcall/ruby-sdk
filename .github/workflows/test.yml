@@ -33,3 +33,9 @@ jobs:
           bundler-cache: true
       - name: Run tests
         run: bundle exec rake
+      - name: Coverage summary
+        if: always()
+        run: |
+          if [ -f coverage/.last_run.json ]; then
+            ruby -rjson -e 'r = JSON.parse(File.read("coverage/.last_run.json"))["result"]; puts "### Coverage (Ruby ${{ matrix.ruby-version }})"; puts "- Line: #{r["line"]}%"; puts "- Branch: #{r["branch"]}%" if r["branch"]' >> "$GITHUB_STEP_SUMMARY"
+          fi
