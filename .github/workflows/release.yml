@@ -1,0 +1,47 @@
+name: Release gem
+
+# Publishes the gem to RubyGems when a version tag (e.g. v3.1.1) is pushed.
+# Uses RubyGems Trusted Publishing (OIDC), so no API key is stored in the repo.
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  release:
+    runs-on: ubuntu-22.04
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2"
+          bundler-cache: true
+
+      - name: Check tag matches gem version
+        run: |
+          gem_version=$(ruby -r ./lib/hipcall/version -e 'print HipcallSdk::VERSION')
+          if [ "v${gem_version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match gem version ${gem_version}" >&2
+            exit 1
+          fi
+
+      - name: Run tests
+        run: bundle exec rake
+
+      - name: Configure RubyGems credentials
+        uses: rubygems/configure-rubygems-credentials@v1.0.0
+
+      - name: Build and push gem
+        run: |
+          gem build hipcall.gemspec
+          gem push hipcall-*.gem
