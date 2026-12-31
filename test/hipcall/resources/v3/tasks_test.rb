@@ -22,4 +22,14 @@ class TasksResourceTest < Minitest::Test
     assert_equal HipcallSdk::Task, task.class
     assert_equal "Task Name Two", task.name
 	end
+
+	def test_retrieve
+		stub = stub_request("tasks/24", response: stub_response(fixture: "tasks/create"))
+		client = HipcallSdk::Client.new(api_key: "fake", adapter: :test, stubs: stub)
+		task = client.tasks.retrieve(task_id: 24)
+
+		assert_equal HipcallSdk::Task, task.class
+		assert_equal 24, task.id
+		assert_equal "Task Name Two", task.name
+	end
 end
