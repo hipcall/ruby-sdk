@@ -198,7 +198,7 @@ contents = hipcall.knowledge_base.list_contents
 - [HipcallNodeSdk](https://github.com/hipcall/node_sdk) - Official Hipcall API Wrapper written in TypeScript/Node.js.
 - [HipcallNodeWebrtcSdk](https://github.com/hipcall/node_webrtc_sdk) - Official Hipcall WebRTC & SIP JavaScript/TypeScript SDK.
 - [HipcallPythonSdk](https://github.com/hipcall/python_sdk) - Official Hipcall API Wrapper written in Python.
-- [HipcallDotnetSdk](https://github.com/Fabsava/hipcall-sdk-dotnet) - Hipcall API v3 SDK written in C# / .NET.
+- [HipcallDotnetSdk](https://github.com/hipcall/dotnet-sdk) - Official Hipcall API Wrapper written in C# / .NET.
 - [HipcallSdk](https://github.com/hipcall/elixir_sdk) - Official Hipcall API Wrapper written in Elixir.
 - [HipcallRubySdk](https://github.com/hipcall/ruby-sdk) - Official Hipcall API Wrapper written in Ruby.
 - [HipcallPhpSdk](https://github.com/hipcall/php_sdk) - Official Hipcall API Wrapper written in PHP.
