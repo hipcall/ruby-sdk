@@ -20,6 +20,10 @@ jobs:
 
     runs-on: ubuntu-22.04
 
+    permissions:
+      contents: read
+      pull-requests: write
+
     strategy:
       matrix:
         ruby-version: ['3.1', '3.2']
@@ -33,9 +37,29 @@ jobs:
           bundler-cache: true
       - name: Run tests
         run: bundle exec rake
-      - name: Coverage summary
-        if: always()
+      - name: Build coverage report
+        if: always() && hashFiles('coverage/.last_run.json') != ''
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
-          if [ -f coverage/.last_run.json ]; then
-            ruby -rjson -e 'r = JSON.parse(File.read("coverage/.last_run.json"))["result"]; puts "### Coverage (Ruby ${{ matrix.ruby-version }})"; puts "- Line: #{r["line"]}%"; puts "- Branch: #{r["branch"]}%" if r["branch"]' >> "$GITHUB_STEP_SUMMARY"
+          ruby .github/scripts/coverage_report.rb > coverage.md
+          cat coverage.md >> "$GITHUB_STEP_SUMMARY"
+      # Post (or update) one coverage comment per PR, from a single matrix entry.
+      # Skipped for PRs from forks, whose token cannot write comments.
+      - name: Comment coverage on PR
+        if: >-
+          always() && hashFiles('coverage.md') != '' &&
+          matrix.ruby-version == '3.2' &&
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          comment_id=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments" --paginate \
+            --jq '[.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- coverage-report -->")))][0].id // empty')
+          if [ -n "$comment_id" ]; then
+            gh api --method PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${comment_id}" -F body=@coverage.md > /dev/null
+          else
+            gh pr comment "$PR_NUMBER" --body-file coverage.md
           fi
